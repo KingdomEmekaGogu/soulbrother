@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nonso Ibejih — so_ulbrother Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111;
+      --offwhite: #e8e3dc;
+      --gold: #c9a96e;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Raleway', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--offwhite);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none; /* hide default cursor on desktop */
+    }
+
+    /* ── Simple gold dot cursor ── */
+    .cursor {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+      will-change: left, top;
+    }
+
+    /* Show default cursor on touch devices */
+    @media (hover: none) {
+      body { cursor: auto; }
+      .cursor { display: none; }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 48px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 100%);
+      transition: background 0.4s;
+    }
+    nav.scrolled { background: rgba(10,10,10,0.96); backdrop-filter: blur(12px); }
+
+    .nav-logo {
+      font-family: var(--font-body); font-weight: 400; font-size: 13px;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--offwhite); text-decoration: none;
+      cursor: none; background: none; border: none;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+
+    /* Use buttons for nav items — reliable across all browsers & touch */
+    .nav-links button {
+      font-family: var(--font-body);
+      font-size: 11px; font-weight: 400; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--offwhite);
+      background: none; border: none;
+      position: relative; padding-bottom: 4px;
+      transition: color 0.3s;
+      cursor: pointer; /* pointer for buttons is fine on mobile */
+    }
+
+    @media (hover: hover) {
+      .nav-links button { cursor: none; }
+      .nav-logo { cursor: none; }
+    }
+
+    .nav-links button::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold); transition: width 0.3s;
+    }
+    .nav-links button:hover::after,
+    .nav-links button.active::after { width: 100%; }
+    .nav-links button.active { color: var(--gold); }
+
+    /* ─── PAGES ─── */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+    #page-home.active { display: flex; flex-direction: column; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; width: 100%; height: 100vh; min-height: 600px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: #1a1a1a url('background1.jpg') center top / cover no-repeat;
+      transform: scale(1.06);
+      transition: transform 8s ease;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.76) 0%, rgba(0,0,0,0.36) 50%, rgba(0,0,0,0.6) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 0 24px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-body); font-size: 11px; letter-spacing: 0.38em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+      animation: fadeUp 1.4s 0.2s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display); font-size: clamp(52px, 8vw, 110px);
+      font-weight: 300; line-height: 0.95; color: var(--offwhite);
+      animation: fadeUp 1.4s 0.35s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      max-width: 520px; margin: 28px auto 0; font-size: 13px; font-weight: 300;
+      line-height: 1.85; letter-spacing: 0.06em; color: rgba(232,227,220,0.7);
+      animation: fadeUp 1.4s 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── ABOUT STRIP ─── */
+    .about-strip {
+      background: var(--dark); padding: 80px 48px; text-align: center;
+      border-top: 1px solid rgba(201,169,110,0.12);
+    }
+    .about-strip h3 {
+      font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+    }
+    .about-strip p {
+      max-width: 620px; margin: 0 auto 32px; font-size: 14px;
+      line-height: 1.9; color: rgba(232,227,220,0.65);
+    }
+    .btn-outline {
+      display: inline-block; padding: 12px 36px;
+      border: 1px solid rgba(201,169,110,0.5); font-size: 10px;
+      letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+      background: none; transition: background 0.3s, color 0.3s;
+      cursor: pointer; font-family: var(--font-body);
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--black); }
+
+    /* ─── PORTFOLIO PAGE ─── */
+    #page-portfolio { background: var(--black); padding-top: 100px; }
+
+    .portfolio-header { text-align: center; padding: 40px 48px 56px; }
+    .portfolio-header .eyebrow {
+      font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .portfolio-header h1 {
+      font-family: var(--font-display); font-size: clamp(36px, 5vw, 72px);
+      font-weight: 300; color: var(--offwhite);
+    }
+    .portfolio-header h1 em { font-style: italic; color: var(--gold); }
+
+    /* ─── FLUID MASONRY GALLERY ─── */
+    .gallery {
+      columns: 3;
+      column-gap: 3px;
+      padding: 0 3px;
+      width: 100%;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 3px;
+      background: #161616;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: bottom;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, transparent 100%);
+      padding: 60px 22px 20px;
+      transform: translateY(100%);
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+    .gallery-num {
+      font-family: var(--font-display); font-size: 10px;
+      letter-spacing: 0.28em; color: var(--gold); margin-bottom: 6px;
+    }
+    .gallery-title {
+      font-family: var(--font-display); font-size: 20px; font-weight: 400;
+      color: var(--offwhite); margin-bottom: 7px; line-height: 1.2;
+    }
+    .gallery-caption {
+      font-size: 11px; font-weight: 300; line-height: 1.68;
+      color: rgba(232,227,220,0.65); letter-spacing: 0.03em;
+    }
+    .gallery-tag {
+      display: inline-block; margin-top: 10px;
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid rgba(201,169,110,0.35); padding: 3px 9px;
+    }
+
+    /* ─── SIMPLE PAGES ─── */
+    .simple-page { padding: 140px 80px 100px; max-width: 900px; margin: 0 auto; }
+    .simple-page .eyebrow {
+      font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .simple-page h1 {
+      font-family: var(--font-display); font-size: clamp(40px, 5vw, 72px);
+      font-weight: 300; color: var(--offwhite); margin-bottom: 40px; line-height: 1.05;
+    }
+    .simple-page h1 em { font-style: italic; color: var(--gold); }
+    .simple-page p {
+      font-size: 15px; line-height: 1.9;
+      color: rgba(232,227,220,0.65); margin-bottom: 20px; max-width: 640px;
+    }
+    .divider { width: 60px; height: 1px; background: var(--gold); margin: 40px 0; opacity: 0.5; }
+    .contact-link {
+      display: block; font-family: var(--font-display); font-size: 28px;
+      font-weight: 300; color: var(--offwhite); text-decoration: none; margin: 16px 0;
+      transition: color 0.3s, letter-spacing 0.3s;
+    }
+    .contact-link:hover { color: var(--gold); letter-spacing: 0.04em; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05); padding: 32px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 48px;
+    }
+    footer span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) { .gallery { columns: 2; } }
+    @media (max-width: 560px) {
+      .gallery { columns: 1; }
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 14px; }
+      .nav-links button { font-size: 9px; letter-spacing: 0.1em; }
+      .simple-page { padding: 110px 24px 60px; }
+      .about-strip { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Simple gold dot cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <button class="nav-logo" data-page="home">Nonso Ibejih</button>
+    <ul class="nav-links">
+      <li><button data-page="home"       id="nav-home"       class="active">Main Page</button></li>
+      <li><button data-page="about"      id="nav-about">About</button></li>
+      <li><button data-page="portfolio"  id="nav-portfolio">Portfolio</button></li>
+      <li><button data-page="experience" id="nav-experience">Experience</button></li>
+      <li><button data-page="contacts"   id="nav-contacts">Contacts</button></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════ HOME ══════════ -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 class="hero-title">so_ulbrother<br><em>Gallery</em></h1>
+        <p class="hero-sub">
+          A separate kind of photo art, one that demands presence, patience,
+          and an eye trained to find the extraordinary in the unseen.
+        </p>
+      </div>
+    </section>
+
+    <div class="about-strip">
+      <h3>Shortly About Me</h3>
+      <p>
+        My name is Nonso Ibejih. I am a professional photographer with years of experience
+        capturing the depth of the human experience. I use state-of-the-art equipment to
+        ensure the highest quality in every frame. I want to share my vision with the world,
+        to show the beauty hidden in the ordinary, and the soul alive in light and shadow.
+      </p>
+      <button class="btn-outline" data-page="about">More</button>
+    </div>
+
+    <footer>
+      <span>© 2025 Soul Brother's Gallery</span>
+      <span>Nonso Ibejih</span>
+    </footer>
+  </div>
+
+  <!-- ══════════ PORTFOLIO ══════════ -->
+  <div id="page-portfolio" class="page">
+    <div class="portfolio-header">
+      <p class="eyebrow">The Work</p>
+      <h1>so_ulbrother<em>Portfolio</em></h1>
+    </div>
+
+    <div class="gallery">
+
+      <div class="gallery-item">
+        <img src="blue1.jpg" alt="Depth of Field" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">01</p>
+          <h2 class="gallery-title">Depth of Field</h2>
+          <p class="gallery-caption">Where the eye is drawn, the soul follows. A quiet meditation on what it means to see clearly in an unfocused world.</p>
+          <span class="gallery-tag">Fine Art</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="red.jpg" alt="Burning Still" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">02</p>
+          <h2 class="gallery-title">Burning Still</h2>
+          <p class="gallery-caption">There is a fire that does not consume — it illuminates. This image was born in a moment I almost walked past.</p>
+          <span class="gallery-tag">Editorial</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="green.jpg" alt="Of Earth and Memory" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">03</p>
+          <h2 class="gallery-title">Of Earth and Memory</h2>
+          <p class="gallery-caption">The land remembers what we forget. Standing here, I felt ancestral weight press gently into the soles of my feet.</p>
+          <span class="gallery-tag">Landscape</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="yellow.jpg" alt="Golden Hour, True Hour" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">04</p>
+          <h2 class="gallery-title">Golden Hour, True Hour</h2>
+          <p class="gallery-caption">Light at the end of day tells no lies. It strips away pretence and leaves only warmth — the kind we all quietly search for.</p>
+          <span class="gallery-tag">Documentary</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="black.jpg" alt="Absence as Presence" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">05</p>
+          <h2 class="gallery-title">Absence as Presence</h2>
+          <p class="gallery-caption">Darkness is not empty. It is the space between notes — necessary, deliberate, and full of intention.</p>
+          <span class="gallery-tag">Conceptual</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="brown.jpg" alt="Skin and Soil" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">06</p>
+          <h2 class="gallery-title">Skin and Soil</h2>
+          <p class="gallery-caption">Texture is biography. Every grain carries a story that predates language and outlasts stone.</p>
+          <span class="gallery-tag">Portrait</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="magenta.jpg" alt="Between Frequencies" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">07</p>
+          <h2 class="gallery-title">Between Frequencies</h2>
+          <p class="gallery-caption">Colour at its most electric — the spectrum beyond the visible, translated into something you can almost hear.</p>
+          <span class="gallery-tag">Abstract</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="purple.jpg" alt="Twilight Protocol" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">08</p>
+          <h2 class="gallery-title">Twilight Protocol</h2>
+          <p class="gallery-caption">The hour before dark is the mind's most honest — suspended between becoming and being.</p>
+          <span class="gallery-tag">Street</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="orange.jpg" alt="The Warmth of Things" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">09</p>
+          <h2 class="gallery-title">The Warmth of Things</h2>
+          <p class="gallery-caption">Intensity is not aggression. This image asks you to feel first and understand second.</p>
+          <span class="gallery-tag">Editorial</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="white.jpg" alt="All of Light at Once" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">10</p>
+          <h2 class="gallery-title">All of Light at Once</h2>
+          <p class="gallery-caption">White contains every colour ever seen. To photograph it is to photograph potential — unbounded and still.</p>
+          <span class="gallery-tag">Fine Art</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="preview2.jpg" alt="We Are All Here" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">11</p>
+          <h2 class="gallery-title">We Are All Here</h2>
+          <p class="gallery-caption">A gathering is never just bodies in space. It is a convergence of histories, choosing — for a moment — to share the same air.</p>
+          <span class="gallery-tag">Documentary</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="girl1.jpg" alt="First Light" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">12</p>
+          <h2 class="gallery-title">First Light</h2>
+          <p class="gallery-caption">There is a particular courage in being seen — fully, honestly, without apology. She wore it like a second skin.</p>
+          <span class="gallery-tag">Portrait</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="girl2.jpg" alt="Soft Power" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">13</p>
+          <h2 class="gallery-title">Soft Power</h2>
+          <p class="gallery-caption">Gentleness is not weakness. This frame was built around the quiet force of a woman entirely at peace with herself.</p>
+          <span class="gallery-tag">Portrait</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="mide1.jpg" alt="The Weight of Stillness" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">14</p>
+          <h2 class="gallery-title">The Weight of Stillness</h2>
+          <p class="gallery-caption">Mide stood at the edge of the light and let it find him. Some subjects don't need direction — only witness.</p>
+          <span class="gallery-tag">Portrait</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="lizzy1.jpg" alt="Lizzy in Motion" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">15</p>
+          <h2 class="gallery-title">Lizzy in Motion</h2>
+          <p class="gallery-caption">Energy compressed into a single frame. She was never truly still — and the camera refused to pretend otherwise.</p>
+          <span class="gallery-tag">Editorial</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="lizzy2.jpg" alt="Lizzy at Rest" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">16</p>
+          <h2 class="gallery-title">Lizzy at Rest</h2>
+          <p class="gallery-caption">The counterpart to motion — a breath held, a thought mid-form. The same subject, a completely different universe.</p>
+          <span class="gallery-tag">Fine Art</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="guy1.jpg" alt="Grounded" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">17</p>
+          <h2 class="gallery-title">Grounded</h2>
+          <p class="gallery-caption">Masculinity at its most unguarded. No performance, no pose — just a man present in his own moment, rooted and real.</p>
+          <span class="gallery-tag">Portrait</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="princess.jpg" alt="Crowned in Ordinary Light" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">18</p>
+          <h2 class="gallery-title">Crowned in Ordinary Light</h2>
+          <p class="gallery-caption">Royalty is a state of being, not a title. The lens confirmed what the room already knew.</p>
+          <span class="gallery-tag">Editorial</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="rose.jpg" alt="Something Alive" loading="lazy" />
+        <div class="gallery-overlay">
+          <p class="gallery-num">19</p>
+          <h2 class="gallery-title">Something Alive</h2>
+          <p class="gallery-caption">Nature composes without ego. Every petal is placed with a precision no human hand could imitate — only admire.</p>
+          <span class="gallery-tag">Nature</span>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>© 2025 Soul Brother's Gallery</span>
+      <span>Nonso Ibejih</span>
+    </footer>
+  </div>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <div id="page-about" class="page">
+    <div class="simple-page">
+      <p class="eyebrow">Who I Am</p>
+      <h1>The Man Behind<br>the <em>Lens</em></h1>
+      <p>My name is Nonso Ibejih, known creatively as SoulBrother. I am a professional photographer who believes every image should tell a story worth sitting with. Born with a curiosity for light and shadow, I've spent years developing a visual language that bridges cultures, emotions, and unspoken truths.</p>
+      <div class="divider"></div>
+      <p>My work spans portraiture, documentary, landscape, and street photography. I approach every shoot with patience and intentionality — waiting for the moment that cannot be staged, only discovered.</p>
+      <p>State-of-the-art equipment is a tool, never a substitute for vision. My lens is my voice. My gallery is my conversation with the world.</p>
+    </div>
+    <footer><span>© 2025 Soul Brother's Gallery</span><span>Nonso Ibejih</span></footer>
+  </div>
+
+  <!-- ══════════ EXPERIENCE ══════════ -->
+  <div id="page-experience" class="page">
+    <div class="simple-page">
+      <p class="eyebrow">The Journey</p>
+      <h1>Experience &amp;<br><em>Recognition</em></h1>
+      <p>Over the years, SoulBrother has worked across editorial, commercial, and fine-art photography. His portfolio spans major publications, brand campaigns, and gallery exhibitions that celebrate the African experience and the universal human condition.</p>
+      <div class="divider"></div>
+      <p><strong style="color:var(--gold);font-weight:400;">2018 – Present</strong><br>Independent fine-art photographer and visual storyteller.</p>
+      <p><strong style="color:var(--gold);font-weight:400;">2020</strong><br>Featured in regional photography exhibitions.</p>
+      <p><strong style="color:var(--gold);font-weight:400;">2022</strong><br>Editorial work for lifestyle and cultural publications.</p>
+      <p><strong style="color:var(--gold);font-weight:400;">2024</strong><br>Gallery debut — "Light in Abundance."</p>
+    </div>
+    <footer><span>© 2025 Soul Brother's Gallery</span><span>Nonso Ibejih</span></footer>
+  </div>
+
+  <!-- ══════════ CONTACTS ══════════ -->
+  <div id="page-contacts" class="page">
+    <div class="simple-page">
+      <p class="eyebrow">Get in Touch</p>
+      <h1>Let's Create<br><em>Something.</em></h1>
+      <p>Available for editorial, commercial, and portrait commissions. Let's talk.</p>
+      <div class="divider"></div>
+      <a class="contact-link" href="mailto:hello@soulbrothersgallery.com">chukwunonsoibejih@gmail.com</a>
+      <a class="contact-link" href="tel:+1234567890">+234 912 4054 863</a>
+      <a class="contact-link" href="#">@so_ulbrother</a>
+    </div>
+    <footer><span>© 2025 Soul Brother's Gallery</span><span>Nonso Ibejih</span></footer>
+  </div>
+
+  <script>
+    // ── Simple gold dot cursor ──
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+
+    // ── Nav + button page switching ──
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      const el = document.getElementById('nav-' + name);
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Attach click to every button with data-page attribute
+    document.querySelectorAll('[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => showPage(btn.getAttribute('data-page')));
+    });
+
+    // Nav scroll tint
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Hero bg zoom on load
+    const heroBg = document.getElementById('heroBg');
+    setTimeout(() => { if (heroBg) heroBg.style.transform = 'scale(1)'; }, 100);
+  </script>
+</body>
+</html>
